@@ -938,6 +938,37 @@ const SONGS = [
 
   { id: 'saints', style: 'trad', title: 'When the Saints Go Marching In', artist: 'Traditionnel', year: 1896, bpm: 110, level: 2,
     sections: [{ name: 'Air entier', bars: 'G | G | G | G | G | G | D | D | G | G7 | C | C | G | D | G | G', repeat: 2 }] },
+  { id: 'angie', style: 'rock', title: 'Angie', artist: 'The Rolling Stones', year: 1973, bpm: 67, level: 3,
+    sections: [{ name: 'Couplet', bars: 'Am | E7 | G F | C', repeat: 2 },
+               { name: 'Pont', bars: 'G | Dm Am | C F | G', repeat: 1 },
+               { name: 'Reprise', bars: 'Am | E7 | G F | C', repeat: 1 }] },
+  { id: 'wildhorses', style: 'rock', title: 'Wild Horses', artist: 'The Rolling Stones', year: 1971, bpm: 70, level: 3,
+    sections: [{ name: 'Couplet', bars: 'Bm | G | Bm | G | Am | C:3 D:1 | G | D:3 C:1', repeat: 1 },
+               { name: 'Refrain', bars: 'Am | C:3 D:1 | G F | C', repeat: 2 }] },
+  { id: 'paintblack', style: 'rock', title: 'Paint It, Black', artist: 'The Rolling Stones', year: 1966, bpm: 159, level: 3,
+    sections: [{ name: 'Couplet', bars: 'Em | Em | B7 | B7', repeat: 2 },
+               { name: 'Suite', bars: 'Em D | G D | Em | Em | Em D | G D | A | B7', repeat: 1 }] },
+  { id: 'cantalways', style: 'rock', title: 'You Can’t Always Get What You Want', artist: 'The Rolling Stones', year: 1969, bpm: 92, level: 1,
+    sections: [{ name: 'Couplet', bars: 'C | F', repeat: 4 },
+               { name: 'Refrain', bars: 'C | F | C | F | C | F | D | F | C | F', repeat: 1 }] },
+  { id: 'sympathy', style: 'rock', title: 'Sympathy for the Devil', artist: 'The Rolling Stones', year: 1968, bpm: 116, level: 2,
+    sections: [{ name: 'Couplet', bars: 'E | D | A | E', repeat: 4 },
+               { name: 'Refrain', bars: 'B7 | B7 | E | E', repeat: 2 }] },
+  { id: 'astears', style: 'rock', title: 'As Tears Go By', artist: 'The Rolling Stones', year: 1965, bpm: 112, level: 2,
+    sections: [{ name: 'Couplet', bars: 'G | A | C | D | G | A | C | D | C | D | G | Em | C | C | D | D', repeat: 2 }] },
+
+  { id: 'rollingstone', style: 'rock', title: 'Like a Rolling Stone', artist: 'Bob Dylan', year: 1965, bpm: 96, level: 3,
+    sections: [{ name: 'Couplet', bars: 'C Dm | Em F | G | G', repeat: 2 },
+               { name: 'Montée', bars: 'F | G | F | G | F Em | Dm C | F Em | Dm C | Dm | F | G | G', repeat: 1 },
+               { name: 'Refrain', bars: 'C F | G', repeat: 4 }] },
+  { id: 'tambourine', style: 'folk', title: 'Mr. Tambourine Man', artist: 'Bob Dylan', year: 1965, bpm: 89, level: 2, capo: 3,
+    sections: [{ name: 'Refrain', bars: 'G A | D G | D G | A | G A | D G | D G | A D', repeat: 1 },
+               { name: 'Couplet', bars: 'G A | D G | D G | D G | A', repeat: 2 }] },
+  { id: 'changin', style: 'folk', title: 'The Times They Are A-Changin’', artist: 'Bob Dylan', year: 1964, bpm: 172, bpb: 3, level: 2,
+    sections: [{ name: 'Couplet', bars: 'G | Em | C | G | G | Em | C | D | G | Em | C | G | G | Am | D | D | D | D | G | D | G | C | D | G', repeat: 1 }] },
+  { id: 'watchtower', style: 'folk', title: 'All Along the Watchtower', artist: 'Bob Dylan', year: 1967, bpm: 129, level: 2, capo: 4,
+    sections: [{ name: 'Grille', bars: 'Am G | F G', repeat: 8 }] },
+
   { id: 'susanna', style: 'trad', title: 'Oh! Susanna', artist: 'Stephen Foster', year: 1848, bpm: 120, level: 2,
     sections: [{ name: 'Couplet', bars: 'G | G | G | D | G | G | G D | G', repeat: 1 },
                { name: 'Refrain', bars: 'C | C | G | D | G | G | G D | G', repeat: 1 }] }
@@ -1023,6 +1054,10 @@ const FEELS = {
   half:       { g: 4, p: 'D---D-DUD---D-DU', name: 'Rock posé', tip: 'Un grand coup qu’on laisse sonner, puis bas, bas-haut.' },
   riptide:    { g: 4, p: 'D-D--UDUD-D--UDU', name: 'Bas, bas, haut-bas-haut', tip: 'Le motif rapide du ukulélé, répété à chaque demi-mesure.' },
   whatsup:    { g: 4, p: 'D-DUD-DUDUDU-UDU', name: 'Rock acoustique continu', tip: 'La main ne s’arrête jamais, avec un petit trou avant la fin de la mesure.' },
+  angie:      { g: 4, p: 'D---D--UDUD-DUDU', name: 'Ballade en doubles croches', tip: 'Deux grands coups qu’on laisse sonner, puis la main se met à aller et venir, plus serré sur le dernier temps.' },
+  horses:     { g: 4, p: 'D---D---D-D-DUDU', name: 'Ballade acoustique', tip: 'Deux grands coups, deux plus serrés, puis un aller-retour rapide sur le dernier temps.' },
+  samba:      { g: 4, p: 'D-DU-UDUD-DU-UDU', name: 'Samba-rock', tip: 'Le rythme folk joué deux fois plus vite, comme les percussions du disque : léger et sans s’arrêter.' },
+  downs:      { g: 2, p: 'DDDDDDDD', name: 'Croches vers le bas', tip: 'Huit coups vers le bas par mesure, réguliers et assez étouffés dans le couplet.' },
   train:      { g: 4, p: 'D-DUD-DUD-DUD-DU', name: 'Bas, bas-haut rapide', tip: 'Un galop léger, deux fois plus rapide que les temps.' },
   jolene:     { g: 4, p: 'D-D-DUDUD-D-DUDU', name: 'Bas, bas, bas-haut-bas-haut', tip: 'Deux coups posés puis quatre serrés, à chaque demi-mesure.' },
   mraz:       { g: 4, p: 'B-DUB-DUB-DUB-DU', name: 'Basse et rebond', tip: 'La corde grave sur le temps (●), puis un bas-haut qui rebondit.' },
@@ -1050,9 +1085,10 @@ const SONG_FEEL = {
   imyours: 'mraz', perfect: 'slow', bellaciao: 'boom', heyjoe: 'half', grace: 'boomup', wind: 'dylan', letitbe: 'piano', nowoman: 'reggae', penitencier: 'arpege',
   hallelujah: 'arpege', champs: 'swing', twist: 'folk', louie: 'louie', johnnyb: 'chug', rain: 'country', withorwithout: 'chug', believin: 'drive', heyjude: 'ballad',
   lovemedo: 'country', someone: 'ballad', soulsister: 'uke', jetplane: 'boomup', sunshine: 'ballad', hitroad: 'swing', hounddog: 'swing', chicago: 'shuffle',
-  lion: 'folk', saints: 'boom', susanna: 'boomup'
+  lion: 'folk', saints: 'boom', susanna: 'boomup',
+  angie: 'angie', wildhorses: 'horses', paintblack: 'downs', cantalways: 'half', sympathy: 'samba', astears: 'folk', rollingstone: 'whatsup', tambourine: 'train', changin: 'boom', watchtower: 'drive'
 };
-const SOURCED = ['zombie', 'boulevard', 'riptide', 'whatsup', 'roads', 'jolene', 'wagonwheel', 'birds', 'stirit'];
+const SOURCED = ['zombie', 'boulevard', 'riptide', 'whatsup', 'roads', 'jolene', 'wagonwheel', 'birds', 'stirit', 'angie', 'wildhorses', 'paintblack'];
 // Rythme réellement joué à un niveau, pour un morceau : { name, tip, g, pat, anchor, once, short, song }
 function rhythmOf(level, song, bpb) {
   const r = RHYTHMS[rhythmLevel(level) - 1], f = r.song && song && FEELS[SONG_FEEL[song.id]];

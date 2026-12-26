@@ -1,6 +1,6 @@
 # DAKOR
 
-Application web pour apprendre la guitare : 16 accords en tablature, 48 morceaux classés par style, écoute au micro et progression en 6 rythmes, jusqu'à jouer comme l'original.
+Application web pour apprendre la guitare : 16 accords en tablature, 58 morceaux classés par style, écoute au micro et progression en 6 rythmes, jusqu'à jouer comme l'original.
 
 ## Fichiers
 

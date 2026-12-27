@@ -94,7 +94,7 @@ p{margin:0 0 10px}
 .brand-word b:nth-child(6){color:var(--coral);transform:translateY(-1px) rotate(6deg)}
 .brand-word b:nth-child(7){color:var(--violet);transform:translateY(1px) rotate(-5deg)}
 .brand-word b:nth-child(8){color:var(--sun);transform:translateY(-2px) rotate(4deg)}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .tabs a{color:var(--muted);text-decoration:none;font-weight:700;text-align:center;padding:8px 14px;border:2px solid transparent;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:7px}
 .tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .tabs a[aria-current="page"]{color:#221A3D;background:var(--sun);border-color:var(--edge);box-shadow:var(--sh-2)}
@@ -627,6 +627,38 @@ dialog::backdrop{background:rgba(23,17,42,.6)}
 :root[data-skin="palissandre"][data-look="folk"] .diagram .dot{stroke:none}
 /* rosace, visible quand l'écran laisse de la marge */
 @media (min-width:1240px){:root[data-skin="palissandre"][data-look="folk"] main::after{content:"";position:fixed;right:-190px;top:50%;width:380px;height:380px;margin-top:-190px;border-radius:50%;pointer-events:none;background:radial-gradient(circle closest-side,#1E120E 0 66%,#D3B688 66% 72%,#141012 72% 73%,#F4EEE2 73% 76%,#141012 76% 77%,#F4EEE2 77% 79%,#141012 79% 84%,#F4EEE2 84% 86%,#141012 86% 87%,#F4EEE2 87% 90%,#141012 90% 91%,#D3B688 91% 95%,#F4EEE2 95% 98%,#141012 98% 100%)}:root[data-skin="palissandre"][data-look="folk"] body.in-player main::after{display:none}}
+/* ---------- aide ---------- */
+#v-aide{max-width:760px}
+.help-back{margin:12px 0 0}
+.help-start{list-style:none;margin:18px 0 22px;padding:0;display:grid;gap:10px;counter-reset:h}
+.help-start li{counter-increment:h;display:grid;grid-template-columns:36px 1fr;gap:2px 12px;align-items:start;background:var(--surface);border:var(--bw2) solid var(--edge);border-radius:16px;padding:13px 14px;box-shadow:var(--sh-3)}
+.help-start li::before{content:counter(h);grid-row:span 3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:var(--on-coral);font-weight:800}
+.help-start b{font-size:1.05rem;line-height:36px}
+.help-start p{margin:0;color:var(--muted)}
+.help-start .btn{justify-self:start;margin-top:8px}
+.help-sec{background:var(--surface);border:var(--bw2) solid var(--edge);border-radius:16px;margin:0 0 10px;scroll-margin-top:84px}
+.help-sec summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;box-sizing:border-box;padding:10px 16px;font-weight:700;font-size:1.05rem;border-radius:16px}
+.help-sec summary::-webkit-details-marker{display:none}
+.help-sec summary::after{content:"";flex:none;width:9px;height:9px;margin-right:3px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg)}
+.help-sec[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.help-sec summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.help-in{padding:0 16px 14px}
+.help-in p{margin:0 0 10px}
+.help-in ul,.help-in ol{margin:0 0 10px;padding-left:1.25em}
+.help-in li{margin:0 0 7px}
+.help-in h3{font-family:var(--font);font-size:1rem;font-weight:800;margin:16px 0 4px;letter-spacing:0;text-transform:none}
+.help-in h3:first-child{margin-top:2px}
+.help-in .shape{margin:4px 0 12px;grid-template-columns:minmax(0,1fr);justify-items:center;background:transparent}
+.help-in .shape .tab{width:100%;max-width:300px}
+.help-in .shape .tab svg{max-width:300px}
+.help-keys{display:grid;gap:12px;margin:0 0 12px}
+.help-keys>div{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center}
+.help-keys .k{width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:var(--bw2) solid var(--edge);display:grid;place-items:center;font-weight:800;font-size:1.05rem;color:var(--ink);background:var(--paper)}
+.help-keys .k svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.help-keys .k.ok{background:var(--ok-soft)}.help-keys .k.late{background:var(--wait-soft)}.help-keys .k.cur{background:var(--pick-soft)}
+.help-opt{color:var(--muted);font-size:.92rem;margin:0 0 4px!important}
+.set-help{margin:2px 0 0}
+@media (max-width:719px){.tabs a{padding:6px 2px;font-size:.8rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -667,6 +699,7 @@ dialog::backdrop{background:rgba(23,17,42,.6)}
     <a href="#accords" data-go="accords"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14M5 4v16M9.7 4v16M14.3 4v16M19 4v16M5 9h14M5 14h14"/><circle cx="12" cy="11.5" r="2.4" fill="currentColor" stroke="none"/></svg>Accords</a>
     <a href="#chansons" data-go="chansons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Chansons</a>
     <a href="#accordeur" data-go="accordeur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M12 17l4.2-6.3"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/></svg>Accordeur</a>
+    <a href="#aide" data-go="aide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4 2.6c-.9.4-1.3 1-1.3 2"/><circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none"/></svg>Aide</a>
   </nav>
   <button class="look-btn" id="btn-look" aria-label="Changer de thème graphique" title="Thème graphique">
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="7.2" r="1.2" fill="currentColor"/></svg>
@@ -710,6 +743,13 @@ dialog::backdrop{background:rgba(23,17,42,.6)}
       <h2>Écouter la note de chaque corde</h2>
       <div class="strings" id="strings"></div>
     </div>
+  </section>
+
+  <section class="view" id="v-aide">
+    <h1>Comment <span class="hl">ça marche</span></h1>
+    <p class="lede">Commence par les cinq étapes. Le reste s’ouvre d’un toucher, quand tu en as besoin.</p>
+    <button class="btn help-back" id="help-back" hidden></button>
+    <div id="help"></div>
   </section>
 
   <section class="view" id="v-lecture">
@@ -2579,7 +2619,7 @@ function openSettings() {
   const s = state.settings;
   $('#dlg-settings').innerHTML = '<div class="dlg"><div class="dlg-head"><div><h3 style="font-size:1.7rem;letter-spacing:-.02em;line-height:1.1">Réglages de lecture</h3></div><button class="close" data-close aria-label="Fermer">×</button></div><div style="height:14px"></div>' +
     SETTINGS.map(g => '<div class="set"><h4>' + g.title + '</h4>' + (g.text ? '<p>' + g.text + '</p>' : '') +
-      '<div class="choice" data-key="' + g.key + '">' + g.opts.map(o => '<button data-val="' + o[0] + '" aria-pressed="' + (String(s[g.key]) === String(o[0])) + '">' + o[1] + '</button>').join('') + '</div></div>').join('') + '</div>';
+      '<div class="choice" data-key="' + g.key + '">' + g.opts.map(o => '<button data-val="' + o[0] + '" aria-pressed="' + (String(s[g.key]) === String(o[0])) + '">' + o[1] + '</button>').join('') + '</div></div>').join('') + '<p class="set-help"><button class="btn" data-help="reglages">Comprendre ces réglages</button></p></div>';
   showDialog($('#dlg-settings'));
 }
 function setSetting(key, raw) {
@@ -2649,15 +2689,99 @@ const Tuner = {
 };
 
 /* ============================================================
+   Aide : tuto des fonctions et des réglages
+   Les niveaux et les réglages sont lus dans RHYTHMS et SETTINGS : l’aide suit l’app si on les change.
+   ============================================================ */
+const HELP_SET = {
+  check: 'Laisse-la activée pour progresser. Désactive-la s’il y a du bruit autour de toi, ou pour jouer sans interruption.',
+  out: 'Avec un casque branché, choisis « Casque ou écouteurs » : c’est le plus confortable, car l’app joue le rythme en même temps que toi.',
+  tol: 'Tu débutes, ou l’app refuse un accord que tu penses juste ? Choisis « Souple ».',
+  click: 'Le « tic » qui marque chaque temps. Garde-le au début : il aide à rester en rythme.',
+  loop: '« Reprendre au début » fait tourner la chanson sans que tu aies à toucher l’écran.',
+  look: 'Change seulement les couleurs. Le bouton palette, en haut de l’écran, fait la même chose.'
+};
+const Help = {
+  key(k, title, text, cls) { return '<div><span class="k' + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + k + '</span><span><b>' + title + '</b> ' + text + '</span></div>'; },
+  icon(p) { return '<svg viewBox="0 0 24 24">' + p + '</svg>'; },
+  sections() {
+    const K = this.key, I = this.icon, pct = Math.round(RHYTHM_UNLOCK * 100);
+    return [
+      ['accord', 'Lire un accord',
+        '<p>Exemple avec Em (Mi mineur), l’un des plus faciles :</p>' +
+        '<div class="shape"><div class="tab">' + bigTab('Em') + '</div><div class="dia">' + diagramSVG('Em') + '</div></div>' +
+        '<ul><li><b>En haut, la tablature.</b> Six lignes pour six cordes, la plus grave en bas. Le chiffre est la case à appuyer, 0 une corde à vide, × une corde à ne pas jouer.</li>' +
+        '<li><b>En bas, le manche vu de face.</b> Les numéros sont les doigts : 1 index, 2 majeur, 3 annulaire, 4 auriculaire.</li></ul>' +
+        '<p>Dans « Accords », touche un accord pour ouvrir sa fiche. Tu peux l’écouter d’un coup, corde par corde, puis toucher « Vérifier que je le joue juste ». Les notes que l’app entend s’allument : celle qui reste éteinte est à corriger.</p>'],
+      ['chanson', 'Trouver une chanson',
+        '<ul><li><b>La recherche</b> accepte un titre ou un artiste, même sans les accents.</li>' +
+        '<li><b>Les styles</b> et <b>les étoiles</b> réduisent la liste. Une étoile : pour démarrer. Trois étoiles : changements rapides.</li>' +
+        '<li><b>« Capodastre en case 3 »</b>, par exemple, s’affiche pour certains morceaux : pose le capodastre à cette case pour jouer avec le disque. Sans capodastre, tu peux jouer quand même, mais pas en même temps que l’extrait.</li></ul>'],
+      ['jouer', 'Jouer une chanson',
+        '<p>Après une mesure de décompte, l’app joue l’accord et tu le joues avec elle. L’accord en cours est affiché en grand, avec le suivant à côté.</p><div class="help-keys">' +
+        K(I('<path d="M7 4.5v15l13-7.5z" fill="currentColor"/>'), 'Lecture et pause.', 'Le gros bouton en bas.') +
+        K(I('<path d="M4 5v5h5"/><path d="M5.5 14.5A7.5 7.5 0 1 0 6.6 7L4 10"/>'), 'Recommencer', 'au début du morceau.') +
+        K('− +', 'Tempo.', 'Ralentis autant que tu veux : l’app retient ton tempo pour chaque chanson.') + '</div>' +
+        '<h3>Si l’accord n’est pas bon</h3><p>La lecture s’arrête et t’attend. Joue l’accord : elle reprend la mesure après un décompte. « Réécouter l’accord » te le rejoue, « Passer » continue sans lui.</p>' +
+        '<h3>Les couleurs de la grille</h3><div class="help-keys">' +
+        K('G', 'Doré :', 'l’accord en cours.', 'cur') + K('G', 'Vert :', 'accord réussi dans le tempo.', 'ok') + K('G', 'Rouge clair :', 'accord joué en retard, ou passé.', 'late') + '</div>' +
+        '<h3>Écouter avant de jouer</h3><ul><li><b>« Écouter un extrait de l’original »</b> passe un court extrait du disque. Il faut internet.</li>' +
+        '<li><b>« Écouter la version finale à la guitare »</b> te montre l’objectif : l’app joue seule tout le morceau.</li>' +
+        '<li><b>« À moi de jouer »</b> arrête la démonstration et te rend la main.</li></ul>'],
+      ['niveaux', 'Les ' + RHYTHMS.length + ' niveaux de rythme',
+        '<p>Tu commences avec un rythme très simple, puis la main droite en fait un peu plus à chaque niveau.</p>' +
+        '<ol>' + RHYTHMS.map(r => '<li><b>' + r.name + '.</b> ' + r.tip + '</li>').join('') + '</ol>' +
+        '<p><b>Pour débloquer le niveau suivant</b>, termine une chanson à ton niveau le plus haut avec au moins ' + pct + ' % des accords dans le tempo.</p>' +
+        '<p>Tu peux écouter tous les niveaux, même verrouillés, et revenir à un plus facile : touche le cadre « Rythme de la main droite » dans un morceau.</p>' +
+        '<p>Dans les rythmes, <b>↓</b> veut dire un coup vers le bas, <b>↑</b> un coup vers le haut, <b>●</b> la corde grave seule et <b>·</b> rien à jouer.</p>'],
+      ['reglages', 'Les réglages',
+        '<p>Ouvre une chanson, puis touche « Réglages » en haut à droite. Tes choix sont gardés.</p>' +
+        SETTINGS.map(g => '<h3>' + g.title + '</h3><p class="help-opt">' + g.opts.map(o => o[1]).join(' · ') + '</p><p>' + (g.text ? g.text + ' ' : '') + (HELP_SET[g.key] || '') + '</p>').join('') +
+        '<p><button class="btn" id="help-look">Changer de thème</button></p>'],
+      ['accorder', 'Accorder sa guitare',
+        '<ol><li>Dans « Accordeur », touche « Activer le micro » et accepte la demande du téléphone.</li>' +
+        '<li>Joue une seule corde, sans appuyer dessus avec l’autre main.</li>' +
+        '<li>Aiguille à gauche : tends la corde. Aiguille à droite : détends-la. Tourne tout doucement.</li>' +
+        '<li>Quand « Juste » s’affiche, passe à la corde suivante.</li></ol>' +
+        '<p>Tu peux aussi toucher une corde à l’écran pour entendre sa note et accorder à l’oreille.</p>'],
+      ['installer', 'Installer l’app sur ton téléphone',
+        '<h3>iPhone et iPad, dans Safari</h3><p>Touche le bouton « Partager » (le carré avec une flèche vers le haut), puis « Sur l’écran d’accueil ».</p>' +
+        '<h3>Android, dans Chrome</h3><p>Touche le menu ⋮, puis « Ajouter à l’écran d’accueil » ou « Installer l’application ».</p>' +
+        '<p>DAKOR s’ouvre ensuite comme une app normale. Il faut une connexion internet pour la lancer.</p>'],
+      ['souci', 'Un souci ?',
+        '<h3>L’app ne reconnaît pas mon accord</h3><ul><li>Accorde d’abord ta guitare : c’est la cause la plus fréquente.</li><li>Rapproche le téléphone de la guitare et cherche un endroit calme.</li><li>Joue toutes les cordes d’un geste franc et laisse-les sonner.</li><li>Dans Réglages, passe la tolérance sur « Souple ».</li></ul>' +
+        '<h3>Le micro ne marche pas</h3><p>Le navigateur a sans doute gardé un refus. Dans les réglages du site ou du navigateur, autorise le micro pour cette page, puis recharge-la.</p>' +
+        '<h3>Je n’entends rien</h3><p>Monte le volume pendant que l’app joue. Sur iPhone, désactive aussi le mode silencieux.</p>' +
+        '<h3>Certains accords ne sont pas vérifiés</h3><p>Au haut-parleur et à tempo rapide, l’app n’a pas le temps de t’écouter. Ralentis, ou joue au casque.</p>' +
+        '<h3>L’extrait n’est pas proposé</h3><p>Vérifie ta connexion. Sinon, le lien YouTube, juste en dessous, ouvre une recherche de la chanson.</p>' +
+        '<h3>Où est gardée ma progression ?</h3><p>Sur cet appareil et dans ce navigateur seulement. Elle ne suit pas sur un autre téléphone, et effacer les données du navigateur la supprime. Le son du micro est analysé sur ton appareil : il n’est ni enregistré ni envoyé.</p>']
+    ];
+  },
+  render(fromSong) {
+    const b = $('#help-back');
+    if (fromSong && Player.song) { b.textContent = '‹ Revenir à ' + Player.song.title; b.hidden = false; } else b.hidden = true;
+    if ($('#help').firstChild) return;
+    $('#help').innerHTML = ('<ol class="help-start">' +
+      '<li><b>Accorde ta guitare</b><p>Sinon l’app ne reconnaîtra pas tes accords.</p><button class="btn" data-go="accordeur">Ouvrir l’accordeur</button></li>' +
+      '<li><b>Apprends deux ou trois accords</b><p>Em, D et G pour commencer. Touche un accord pour voir où poser les doigts.</p><button class="btn" data-go="accords">Voir les accords</button></li>' +
+      '<li><b>Choisis une chanson à une étoile</b><p>Écoute l’extrait pour avoir le rythme en tête.</p><button class="btn" data-go="chansons">Voir les chansons</button></li>' +
+      '<li><b>Lance la lecture et joue avec l’app</b><p>Accepte le micro quand le téléphone le demande. Si tu te trompes, elle t’attend.</p></li>' +
+      '<li><b>Monte d’un niveau</b><p>Quand la chanson passe bien, un nouveau rythme se débloque, jusqu’à jouer comme l’original.</p></li></ol>' +
+      this.sections().map(x => '<details class="help-sec" id="help-' + x[0] + '"><summary>' + x[1] + '</summary><div class="help-in">' + x[2] + '</div></details>').join('')).replace(/« /g, '« ').replace(/ »/g, ' »').replace(/ ([:?!%])/g, ' $1');
+  },
+  show(id) { const d = $('#help-' + id); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } }
+};
+
+/* ============================================================
    Navigation et événements
    ============================================================ */
-const VIEWS = ['accords', 'chansons', 'accordeur', 'lecture'];
+const VIEWS = ['accords', 'chansons', 'accordeur', 'aide', 'lecture'];
 let view = '';
 function go(v, fromHash) {
   if (VIEWS.indexOf(v) < 0) v = 'accords';
   if (v === 'lecture' && !Player.song) v = 'chansons';
   if (v !== 'lecture' && view === 'lecture') { Player.exitDemo(); Player.halt(); Original.stop(); }
   if (v !== 'accordeur') Tuner.stop();
+  if (v === 'aide') Help.render(view === 'lecture');
   view = v;
   $$('.view').forEach(s => s.classList.toggle('is-active', s.id === 'v-' + v));
   $$('.tabs a').forEach(a => { if (a.getAttribute('data-go') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -2671,6 +2795,9 @@ document.addEventListener('click', e => {
   let n;
   if ((n = hit('[data-go]'))) { e.preventDefault(); go(n.getAttribute('data-go')); }
   else if ((n = hit('[data-close]'))) closeDialog(n.closest('dialog'));
+  else if ((n = hit('[data-help]'))) { const d = n.closest('dialog'); if (d) closeDialog(d); go('aide'); Help.show(n.getAttribute('data-help')); }
+  else if (hit('#help-back')) go('lecture');
+  else if (hit('#help-look')) openLooks();
   else if (t.tagName === 'DIALOG') closeDialog(t);                         // clic sur le fond
   else if ((n = hit('[data-chord]'))) ChordDlg.open(n.getAttribute('data-chord'));
   else if ((n = hit('[data-song]'))) openSong(n.getAttribute('data-song'));

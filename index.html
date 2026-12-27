@@ -680,6 +680,36 @@ dialog::backdrop{background:rgba(23,17,42,.6)}
 .help-opt{color:var(--muted);font-size:.92rem;margin:0 0 4px!important}
 .set-help{margin:2px 0 0}
 @media (max-width:719px){.tabs a{padding:6px 2px;font-size:.8rem}}
+/* ---------- écran d’accueil ---------- */
+#dlg-welcome{--wl-bg:linear-gradient(160deg,#4B2B1E,#2A1812 45%,#170D09);width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;background:var(--wl-bg);color:#FBF0DB;outline:none}
+#dlg-welcome[open]{animation:wlin .3s ease-out}
+@keyframes wlin{from{opacity:0}to{opacity:1}}
+.wl{box-sizing:border-box;min-height:100%;max-width:480px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) 24px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;outline:none}
+.wl-hole{position:relative;width:min(50vw,27vh,220px);aspect-ratio:1;flex:none;filter:drop-shadow(0 10px 20px rgba(0,0,0,.45))}
+.wl-hole>svg{display:block;width:100%;height:100%}
+.wl-hole .r1{fill:var(--tn-r1)}.wl-hole .r2{fill:var(--tn-r2)}.wl-hole .r3{fill:var(--tn-r3)}.wl-hole .hole{fill:var(--tn-hole)}
+.wl-hole .str{stroke:#C99A55;stroke-linecap:round}
+.wl-hole .brand-alt.brand-palissandre{position:absolute;inset:0;display:flex!important;align-items:center;justify-content:center;gap:0}
+.wl-hole .brand-alt.brand-palissandre svg{height:54%;width:auto;margin:3% 0 0}
+.wl-word{font:600 2.7rem/1 var(--display);letter-spacing:.16em;margin:16px -.16em 0 0;color:#F6E3BE}
+.wl h2{font-family:var(--font);font-size:1.25rem;font-weight:800;line-height:1.3;letter-spacing:0;text-transform:none;margin:14px 0 8px;color:#FFF9EC;text-wrap:balance}
+.wl p{margin:0 0 10px;color:#F0DCC0;line-height:1.5;text-wrap:pretty}
+.wl p b{color:#FFF9EC}
+.wl-act{display:grid;gap:10px;width:100%;max-width:340px;margin:10px 0 4px}
+.wl-act .btn{padding:13px 18px;font-size:1.05rem;border:1.5px solid #F0D9AE;box-shadow:none;background:transparent;color:#FBF0DB}
+.wl-act .btn.primary{background:#F0D9AE;color:#2C0406}
+.wl-no{display:inline-flex;align-items:center;gap:11px;min-height:46px;padding:0 10px;cursor:pointer;font-weight:600;color:#F0DCC0}
+.wl-no input{appearance:none;-webkit-appearance:none;box-sizing:border-box;width:24px;height:24px;margin:0;flex:none;border:2px solid #F0D9AE;border-radius:7px;background:transparent;display:grid;place-items:center;cursor:pointer}
+.wl-no input:checked{background:#F0D9AE}
+.wl-no input:checked::after{content:"";width:6px;height:12px;border:solid #2C0406;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.wl :focus-visible{outline:3px solid #FFF9EC;outline-offset:3px}
+@media (max-height:700px){.wl{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.wl-hole{width:min(34vw,18vh)}.wl-word{font-size:2rem;margin-top:10px}.wl h2{font-size:1.1rem;margin:10px 0 6px}.wl p{font-size:.94rem;margin-bottom:8px}.wl-act .btn{padding:10px 16px}}
+:root[data-skin="palissandre"][data-look="folk"] #dlg-welcome{--wl-bg:linear-gradient(180deg,rgba(255,190,160,.12),rgba(255,190,160,0) 40%,rgba(0,0,0,.3)),linear-gradient(100deg,#3A0407,#640A0E 45%,#4A0609 72%,#320305)}
+:root[data-skin="palissandre"][data-look="electrique"] #dlg-welcome{--wl-bg:radial-gradient(120% 60% at 50% 12%,#33343A,#17171A 55%,#0B0B0C);color:#E8EAED}
+:root[data-skin="palissandre"][data-look="electrique"] .wl-word{color:#E8EAED}:root[data-skin="palissandre"][data-look="electrique"] .wl p,:root[data-skin="palissandre"][data-look="electrique"] .wl-no{color:#C3C6CC}
+:root[data-skin="palissandre"][data-look="electrique"] .wl-act .btn{border-color:#77797F;color:#E8EAED}:root[data-skin="palissandre"][data-look="electrique"] .wl-act .btn.primary{background:#F5A524;border-color:#F5A524;color:#0B0B0D}
+:root[data-skin="palissandre"][data-look="electrique"] .wl-no input{border-color:#F5A524}:root[data-skin="palissandre"][data-look="electrique"] .wl-no input:checked{background:#F5A524}
+.help-again{margin:18px 0 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -863,6 +893,7 @@ dialog::backdrop{background:rgba(23,17,42,.6)}
 <dialog id="dlg-settings" aria-label="Réglages de lecture"></dialog>
 <dialog id="dlg-rhythm" aria-label="Rythmes de la main droite"></dialog>
 <dialog id="dlg-look" aria-label="Thème graphique"></dialog>
+<dialog id="dlg-welcome" aria-labelledby="wl-title"></dialog>
 
 <script>
 /*CORE-START*/
@@ -1421,7 +1452,7 @@ function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 function r1(v) { return Math.round(v * 10) / 10; }
 
 const state = {
-  settings: { out: 'hp', tol: 'normal', click: true, check: true, loop: false, skin: 'rosace', skinChosen: false, look: 'folk', lookV: 2 },
+  settings: { out: 'hp', tol: 'normal', click: true, check: true, loop: false, skin: 'rosace', skinChosen: false, look: 'folk', lookV: 2, welcome: true },
   rhythm: { level: 1, unlocked: 1 },   // rythme de la main droite choisi, et plus haut rythme débloqué
   chords: {},   // accords validés au micro
   songs: {},    // meilleur résultat par chanson
@@ -2815,9 +2846,34 @@ const Help = {
       '<li><b>Choisis une chanson à une étoile</b><p>Écoute l’extrait pour avoir le rythme en tête.</p><button class="btn" data-go="chansons">Voir les chansons</button></li>' +
       '<li><b>Lance la lecture et joue avec l’app</b><p>Accepte le micro quand le téléphone le demande. Si tu te trompes, elle t’attend.</p></li>' +
       '<li><b>Monte d’un niveau</b><p>Quand la chanson passe bien, un nouveau rythme se débloque, jusqu’à jouer comme l’original.</p></li></ol>' +
-      this.sections().map(x => '<details class="help-sec" id="help-' + x[0] + '"><summary>' + x[1] + '</summary><div class="help-in">' + x[2] + '</div></details>').join('')).replace(/« /g, '« ').replace(/ »/g, ' »').replace(/ ([:?!%])/g, ' $1');
+      this.sections().map(x => '<details class="help-sec" id="help-' + x[0] + '"><summary>' + x[1] + '</summary><div class="help-in">' + x[2] + '</div></details>').join('') + '<p class="help-again"><button class="btn" id="help-welcome">Revoir l’écran d’accueil</button></p>').replace(/« /g, '« ').replace(/ »/g, ' »').replace(/ ([:?!%])/g, ' $1');
   },
   show(id) { const d = $('#help-' + id); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } }
+};
+
+/* ============================================================
+   Écran d’accueil : une fois par ouverture de l’app, jusqu’à ce qu’on coche « Ne plus afficher »
+   ============================================================ */
+const Welcome = {
+  seen() { try { return sessionStorage.getItem('dakor-welcome') === '1'; } catch (e) { return false; } },
+  start() { if (state.settings.welcome !== false && !this.seen()) this.open(); },
+  open() {
+    try { sessionStorage.setItem('dakor-welcome', '1'); } catch (e) {}   // un simple rechargement de page ne le réaffiche pas
+    const strings = [0, 1, 2, 3, 4, 5].map(i => '<path class="str" stroke-width="' + r1(1.9 - i * 0.25) + '" d="M' + (70 + i * 12) + ' 27V173"/>').join('');
+    const pick = $('.brand-palissandre svg').outerHTML;
+    $('#dlg-welcome').innerHTML = '<div class="wl" tabindex="-1" autofocus>' +
+      '<div class="wl-hole" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="r1" cx="100" cy="100" r="99"/><circle class="r2" cx="100" cy="100" r="96"/><circle class="r1" cx="100" cy="100" r="93"/><circle class="r3" cx="100" cy="100" r="90"/><circle class="r1" cx="100" cy="100" r="82"/><circle class="r2" cx="100" cy="100" r="80"/><circle class="hole" cx="100" cy="100" r="77"/>' + strings + '</svg>' +
+      '<span class="brand-alt brand-palissandre">' + pick + '</span></div>' +
+      '<div class="wl-word" aria-hidden="true">DAKOR</div>' +
+      '<h2 id="wl-title">Apprends la guitare en jouant de vraies chansons</h2>' +
+      '<p>L’app joue l’accord, tu le joues avec elle. Elle t’écoute et t’attend si tu te trompes. Tu débutes sur un rythme facile, puis tu montes jusqu’à jouer comme l’original.</p>' +
+      '<p><b>Première visite ?</b> L’aide te montre tout en cinq étapes.</p>' +
+      '<div class="wl-act"><button class="btn primary" data-wl="aide">Lire l’aide</button><button class="btn" data-wl="go">Commencer</button></div>' +
+      '<label class="wl-no"><input type="checkbox" id="wl-no"' + (state.settings.welcome === false ? ' checked' : '') + '>Ne plus afficher cet écran</label></div>';
+    $('#wl-no').addEventListener('change', e => { state.settings.welcome = !e.target.checked; Persist.save(); });
+    showDialog($('#dlg-welcome'));
+  },
+  close(where) { closeDialog($('#dlg-welcome')); if (where === 'aide') go('aide'); }
 };
 
 /* ============================================================
@@ -2847,7 +2903,9 @@ document.addEventListener('click', e => {
   else if ((n = hit('[data-help]'))) { const d = n.closest('dialog'); if (d) closeDialog(d); go('aide'); Help.show(n.getAttribute('data-help')); }
   else if (hit('#help-back')) go('lecture');
   else if (hit('#help-look')) openLooks();
-  else if (t.tagName === 'DIALOG') closeDialog(t);                         // clic sur le fond
+  else if ((n = hit('[data-wl]'))) Welcome.close(n.getAttribute('data-wl'));
+  else if (hit('#help-welcome')) Welcome.open();
+  else if (t.tagName === 'DIALOG' && t.id !== 'dlg-welcome') closeDialog(t);                         // clic sur le fond
   else if ((n = hit('[data-chord]'))) ChordDlg.open(n.getAttribute('data-chord'));
   else if ((n = hit('[data-song]'))) openSong(n.getAttribute('data-song'));
   else if (hit('[data-search-all]')) { songLevel = 0; songStyle = 'all'; renderSongs(); }
@@ -2929,7 +2987,7 @@ $('#song-search').addEventListener('keydown', e => { if (e.key === 'Enter') e.ta
 renderChords(); renderSongs(); Tuner.render();
 go((location.hash || '').slice(1), true);
 applySkin();
-Persist.load().then(() => { applySkin(); renderChords(); renderSongs(); renderRhythmBar(); if (view === 'lecture' && Player.song) Sheet.build(); Player.ui(); });
+Persist.load().then(() => { applySkin(); renderChords(); renderSongs(); renderRhythmBar(); if (view === 'lecture' && Player.song) Sheet.build(); Player.ui(); Welcome.start(); });
 window.__gratte = { pickLook: pickLook, HostBadge: HostBadge, confetti: confetti, Unmute: Unmute, IOS: IOS, Original: Original, Player: Player, Mic: Mic, Ear: Ear, Sound: Sound, Sheet: Sheet, Tuner: Tuner, ChordDlg: ChordDlg, state: state };
 </script>
 </body>

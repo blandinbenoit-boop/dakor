@@ -308,13 +308,30 @@ dialog::backdrop{background:rgba(23,17,42,.6)}
 .strings button.is-near span{color:#221A3D}
 .strings button.is-tuned{background:var(--mint);color:#fff}
 .strings button.is-tuned span{color:#fff}
-.gauge{position:relative;height:64px;margin:20px 0 6px;background:var(--surface);border:var(--bw) solid var(--edge);border-radius:18px 18px 0 0;box-shadow:var(--sh-4);overflow:hidden}
-.gauge::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:34px;margin-left:-17px;background:var(--ok-soft)}
-.gauge::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--mint)}
-.gauge i{position:absolute;bottom:-2px;left:50%;width:6px;height:54px;margin-left:-3px;border-radius:3px;background:var(--coral);border:1.5px solid var(--edge);transform-origin:50% 100%;transition:transform .09s linear;opacity:.3;z-index:1}
-.gauge.is-live i{opacity:1}
-.gauge-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;font-weight:600;margin-top:8px}
-.tuner-note{font-family:var(--display);font-size:3.6rem;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:14px;text-shadow:var(--name-shadow)}
+/* accordeur à aiguille : cadran en demi-lune, rosace autour du pivot */
+:root{--tn-edge:#120B08;--tn-line:#D4AF6A;--tn-c1:#4B2B1E;--tn-c2:#341D14;--tn-c3:#1E100A;--tn-d1:#FAEFD2;--tn-d2:#DDC48E;--tn-ink:#2A1812;--tn-needle:#A3281C;--tn-zone:#7FA05A;--tn-r1:#120B08;--tn-r2:#D4AF6A;--tn-r3:#6B4128;--tn-txt:#F0DDB4;--tn-hole:#17100C;--tn-ok:#2F6B35;--tn-lamp:#FFB347}
+.gauge{margin:14px 0 0;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.gauge svg{display:block;width:100%;height:auto}
+.tn-c1{stop-color:var(--tn-c1)}.tn-c2{stop-color:var(--tn-c2)}.tn-c3{stop-color:var(--tn-c3)}.tn-d1{stop-color:var(--tn-d1)}.tn-d2{stop-color:var(--tn-d2)}
+.tn-edge{fill:var(--tn-edge)}.tn-line{fill:var(--tn-line)}
+.tn-tick{stroke:var(--tn-ink);stroke-width:1;fill:none;opacity:.8}.tn-tick.big{stroke-width:2;opacity:1}
+.tn-zone{stroke:var(--tn-zone);stroke-width:12;fill:none;opacity:.75}
+.tn-pick{fill:var(--tn-ink);transition:fill .15s}
+.tn-num text{font:700 10.5px var(--font);fill:var(--tn-ink);text-anchor:middle}
+.tn-brand{font:600 15px var(--display);letter-spacing:.22em;fill:var(--tn-ink);opacity:.5;text-anchor:middle}
+.tn-needle{fill:var(--tn-needle);transform-origin:180px 180px;transform:rotate(-75deg);transition:transform .16s cubic-bezier(.3,.9,.4,1);filter:drop-shadow(1.5px 2px 1px rgba(0,0,0,.35))}
+.tn-glass{fill:#fff;opacity:.13}
+.tn-rose .r1{fill:var(--tn-r1)}.tn-rose .r2{fill:var(--tn-r2)}.tn-rose .r3{fill:var(--tn-r3)}
+.tn-rose .hole{fill:var(--tn-hole);transition:fill .15s}
+.tn-note{font:700 27px var(--font);fill:#FFF6E4;text-anchor:middle}
+.tn-sub{font:600 10.5px var(--font);fill:#FFF6E4;opacity:.85;text-anchor:middle}
+.tn-lamp .ring{fill:var(--tn-line);stroke:var(--tn-edge);stroke-width:1.5}
+.tn-lamp .bulb{fill:var(--tn-lamp);opacity:1;filter:brightness(.38) saturate(.7);transition:filter .12s}
+.tn-lamp text{font:700 13px var(--font);fill:var(--tn-txt);opacity:.75}.tn-lamp text.end{text-anchor:end}
+.tn-lamp.is-on .bulb{filter:drop-shadow(0 0 5px var(--tn-lamp)) brightness(1.1)}.tn-lamp.is-on text{opacity:1}
+.gauge.is-tuned .hole{fill:var(--tn-ok)}.gauge.is-tuned .tn-pick{fill:var(--tn-ok)}.gauge.is-tuned .tn-zone{opacity:1}
+.tuner-act{margin:0;text-align:center}
+.tuner .tuner-msg{text-align:center;font-size:1.05rem;min-height:3em;margin:12px 0 8px;display:grid;place-items:center}
 .tuner-msg{color:var(--muted);min-height:1.5em;margin:6px 0 14px;font-weight:600}
 .tuner-msg.is-ok{color:var(--ok);font-weight:800}
 #tuner-start{background:var(--coral);color:var(--on-coral)}
@@ -627,6 +644,10 @@ dialog::backdrop{background:rgba(23,17,42,.6)}
 :root[data-skin="palissandre"][data-look="folk"] .diagram .dot{stroke:none}
 /* rosace, visible quand l'écran laisse de la marge */
 @media (min-width:1240px){:root[data-skin="palissandre"][data-look="folk"] main::after{content:"";position:fixed;right:-190px;top:50%;width:380px;height:380px;margin-top:-190px;border-radius:50%;pointer-events:none;background:radial-gradient(circle closest-side,#1E120E 0 66%,#D3B688 66% 72%,#141012 72% 73%,#F4EEE2 73% 76%,#141012 76% 77%,#F4EEE2 77% 79%,#141012 79% 84%,#F4EEE2 84% 86%,#141012 86% 87%,#F4EEE2 87% 90%,#141012 90% 91%,#D3B688 91% 95%,#F4EEE2 95% 98%,#141012 98% 100%)}:root[data-skin="palissandre"][data-look="folk"] body.in-player main::after{display:none}}
+:root[data-skin="palissandre"][data-look="folk"]{--tn-edge:#150B0B;--tn-line:#F6EBD6;--tn-c1:#7D1015;--tn-c2:#5A070B;--tn-c3:#330305;--tn-d1:#FBF3DC;--tn-d2:#E0C797;--tn-ink:#1C100E;--tn-needle:#8E1712;--tn-r1:#141012;--tn-r2:#F4EEE2;--tn-r3:#D3B688;--tn-txt:#FBF0DB;--tn-hole:#1E120E;--tn-ok:#2C6A2C}
+:root[data-skin="palissandre"][data-look="electrique"]{--tn-edge:#000;--tn-line:#C9CDD2;--tn-c1:#3A3B41;--tn-c2:#1E1E22;--tn-c3:#0D0D0F;--tn-d1:#33343A;--tn-d2:#131316;--tn-ink:#E8EAED;--tn-needle:#F5A524;--tn-zone:#3F8F63;--tn-r1:#0B0B0C;--tn-r2:#C9CDD2;--tn-r3:#4A4C53;--tn-txt:#E8EAED;--tn-hole:#0B0B0C;--tn-ok:#1F7A4A;--tn-lamp:#F5A524}
+:root[data-skin="palissandre"][data-look="folk"] .strings button.is-near span{color:#FBF0DB}
+@media (max-width:719px){.tuner .gauge{margin-top:10px}.tuner .tuner-msg{min-height:2.6em;margin:8px 0 6px}}
 /* ---------- aide ---------- */
 #v-aide{max-width:760px}
 .help-back{margin:12px 0 0}
@@ -733,13 +754,33 @@ dialog::backdrop{background:rgba(23,17,42,.6)}
   <section class="view" id="v-accordeur">
     <div class="tuner">
       <h1>Accorder la <span class="hl">guitare</span></h1>
-      <p class="lede">Une guitare désaccordée sonne faux, et l’app ne reconnaît plus les accords. Joue une corde à vide : l’aiguille doit se placer au milieu.</p>
-      <p><button class="btn primary" id="tuner-start">Activer le micro</button></p>
-      <div class="note" id="tuner-mic"><p></p></div>
-      <div class="tuner-note" id="tuner-name">–</div>
-      <div class="gauge" id="gauge"><i></i></div>
-      <div class="gauge-scale"><span>trop bas</span><span>juste</span><span>trop haut</span></div>
+      <p class="lede">Joue une corde à vide : l’aiguille doit se placer sous le médiator.</p>
+      <div class="gauge" id="gauge" aria-hidden="true"><svg viewBox="0 0 360 262">
+        <defs>
+          <linearGradient id="tnCab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tn-c1"/><stop offset=".45" class="tn-c2"/><stop offset="1" class="tn-c3"/></linearGradient>
+          <radialGradient id="tnDial" cx=".5" cy=".85" r=".95"><stop offset="0" class="tn-d1"/><stop offset="1" class="tn-d2"/></radialGradient>
+          <clipPath id="tnClip"><path d="M28 190V180A152 152 0 0 1 332 180V190Z"/></clipPath>
+        </defs>
+        <path class="tn-edge" d="M4 242V180A176 176 0 0 1 356 180V242Q356 258 340 258H20Q4 258 4 242Z"/>
+        <path class="tn-line" d="M8 241V180A172 172 0 0 1 352 180V241Q352 254 339 254H21Q8 254 8 241Z"/>
+        <path fill="url(#tnCab)" d="M11 240V180A169 169 0 0 1 349 180V240Q349 251 338 251H22Q11 251 11 240Z"/>
+        <path class="tn-edge" d="M24 194V180A156 156 0 0 1 336 180V194Z"/>
+        <path fill="url(#tnDial)" d="M28 190V180A152 152 0 0 1 332 180V190Z"/>
+        <path class="tn-zone" d="M163.7 56.6A124.5 124.5 0 0 1 196.3 56.6"/>
+        <path class="tn-tick" d="M64.9 142.6L58.3 140.4M67.0 136.6L60.5 134.1M69.5 130.8L63.1 127.9M72.2 125.1L66.0 121.9M78.5 114.1L72.7 110.3M82.1 108.9L76.4 104.8M86.0 103.9L80.5 99.4M90.1 99.0L84.9 94.4M99.0 90.1L94.4 84.9M103.9 86.0L99.4 80.5M108.9 82.1L104.8 76.4M114.1 78.5L110.3 72.7M125.1 72.2L121.9 66.0M130.8 69.5L127.9 63.1M136.6 67.0L134.1 60.5M142.6 64.9L140.4 58.3M154.8 61.6L153.4 54.8M161.1 60.5L160.0 53.6M167.4 59.7L166.6 52.7M173.7 59.2L173.3 52.2M186.3 59.2L186.7 52.2M192.6 59.7L193.4 52.7M198.9 60.5L200.0 53.6M205.2 61.6L206.6 54.8M217.4 64.9L219.6 58.3M223.4 67.0L225.9 60.5M229.2 69.5L232.1 63.1M234.9 72.2L238.1 66.0M245.9 78.5L249.7 72.7M251.1 82.1L255.2 76.4M256.1 86.0L260.6 80.5M261.0 90.1L265.6 84.9M269.9 99.0L275.1 94.4M274.0 103.9L279.5 99.4M277.9 108.9L283.6 104.8M281.5 114.1L287.3 110.3M287.8 125.1L294.0 121.9M290.5 130.8L296.9 127.9M293.0 136.6L299.5 134.1M295.1 142.6L301.7 140.4"/><path class="tn-tick big" d="M68.9 150.2L54.4 146.4M80.4 122.5L67.4 115.0M98.7 98.7L88.1 88.1M122.5 80.4L115.0 67.4M150.2 68.9L146.4 54.4M209.8 68.9L213.6 54.4M237.5 80.4L245.0 67.4M261.3 98.7L271.9 88.1M279.6 122.5L292.6 115.0M291.1 150.2L305.6 146.4"/>
+        <path class="tn-pick" d="M180 58c-3.4 0-8.6-8.4-10.6-13.4-1.8-4.6-.2-8.6 10.6-8.6s12.4 4 10.6 8.6C188.6 49.6 183.4 58 180 58z"/>
+        <g class="tn-num"><text x="57.9" y="112.9">−40</text><text x="80.3" y="83.7">−30</text><text x="109.5" y="61.3">−20</text><text x="143.5" y="47.2">−10</text><text x="216.5" y="47.2">+10</text><text x="250.5" y="61.3">+20</text><text x="279.7" y="83.7">+30</text><text x="302.1" y="112.9">+40</text></g>
+        <text class="tn-brand" x="180" y="106">DAKOR</text>
+        <g class="tn-needle" id="needle"><path d="M177.6 142L179.3 56h1.400L182.4 142z"/></g>
+        <path class="tn-glass" clip-path="url(#tnClip)" d="M60 0H176L96 200H-20Z"/>
+        <g class="tn-rose"><circle class="r1" cx="180" cy="190" r="51"/><circle class="r2" cx="180" cy="190" r="48.5"/><circle class="r1" cx="180" cy="190" r="46"/><circle class="r3" cx="180" cy="190" r="43.5"/><circle class="r1" cx="180" cy="190" r="39.5"/><circle class="r2" cx="180" cy="190" r="38"/><circle class="hole" cx="180" cy="190" r="36.5"/></g>
+        <text class="tn-note" id="tuner-name" x="180" y="199">–</text><text class="tn-sub" id="tuner-sub" x="180" y="214"></text>
+        <g class="tn-lamp" id="lamp-low"><circle class="ring" cx="32" cy="224" r="10"/><circle class="bulb" cx="32" cy="224" r="7.5"/><text x="48" y="228.5">Tends</text></g>
+        <g class="tn-lamp" id="lamp-high"><circle class="ring" cx="328" cy="224" r="10"/><circle class="bulb" cx="328" cy="224" r="7.5"/><text class="end" x="312" y="228.5">Détends</text></g>
+      </svg></div>
       <p class="tuner-msg" id="tuner-msg">Active le micro, puis joue une corde seule.</p>
+      <p class="tuner-act"><button class="btn primary" id="tuner-start">Activer le micro</button></p>
+      <div class="note" id="tuner-mic"><p></p></div>
       <h2>Écouter la note de chaque corde</h2>
       <div class="strings" id="strings"></div>
     </div>
@@ -2645,7 +2686,7 @@ const Tuner = {
   async start() {
     if (!(await Mic.start())) { const n = $('#tuner-mic'); $('p', n).textContent = Mic.message(); n.classList.add('is-on'); return; }
     this.on = true; this.miss = 0;
-    $('#tuner-start').textContent = 'Micro activé';
+    $('#tuner-start').textContent = 'Couper le micro';
     $('#tuner-msg').textContent = 'Joue une corde seule, à vide.';
     Ear.add(this.hear);
   },
@@ -2654,9 +2695,14 @@ const Tuner = {
     this.on = false; Ear.remove(this.hear);
     $('#tuner-start').textContent = 'Activer le micro';
     this.idle();
+    $('#tuner-msg').className = 'tuner-msg'; $('#tuner-msg').textContent = 'Active le micro, puis joue une corde seule.';
+    $('#tuner-name').textContent = '–'; $('#tuner-sub').textContent = ''; this.string = -1;
   },
+  // au repos, l’aiguille retombe à gauche et les voyants s’éteignent
   idle() {
-    $('#gauge').classList.remove('is-live');
+    $('#gauge').classList.remove('is-tuned');
+    $('#needle').style.transform = '';
+    ['low', 'high'].forEach(k => $('#lamp-' + k).classList.remove('is-on'));
     $$('#strings button').forEach(b => b.classList.remove('is-near', 'is-tuned'));
   },
   async play(s) {
@@ -2678,9 +2724,12 @@ const Tuner = {
     if (T.hist.length > 5) T.hist.shift();
     const c = T.hist.slice().sort((a, b) => a - b)[Math.floor(T.hist.length / 2)];
     const msg = $('#tuner-msg'), tuned = Math.abs(c) <= 5;
-    $('#tuner-name').textContent = PC_FR[TUNING[s] % 12] + (s === 0 ? ' grave' : s === 5 ? ' aigu' : '');
-    $('#gauge').classList.add('is-live');
-    $('#gauge i').style.transform = 'rotate(' + r1(clamp(c, -50, 50) * 0.9) + 'deg)';
+    $('#tuner-name').textContent = PC_FR[TUNING[s] % 12];
+    $('#tuner-sub').textContent = s === 0 ? 'grave' : s === 5 ? 'aigu' : 'corde ' + (6 - s);
+    $('#gauge').classList.toggle('is-tuned', tuned);
+    $('#needle').style.transform = 'rotate(' + r1(clamp(c, -50, 50) * 1.5) + 'deg)';
+    $('#lamp-low').classList.toggle('is-on', c < -5);
+    $('#lamp-high').classList.toggle('is-on', c > 5);
     msg.className = 'tuner-msg' + (tuned ? ' is-ok' : '');
     msg.textContent = Math.abs(c) > 250 ? 'Très loin de la note : vérifie que tu joues bien une corde à vide.'
       : tuned ? 'Juste.' : c < 0 ? 'Trop bas : tends un peu la corde.' : 'Trop haut : détends un peu la corde.';
@@ -2740,8 +2789,8 @@ const Help = {
       ['accorder', 'Accorder sa guitare',
         '<ol><li>Dans « Accordeur », touche « Activer le micro » et accepte la demande du téléphone.</li>' +
         '<li>Joue une seule corde, sans appuyer dessus avec l’autre main.</li>' +
-        '<li>Aiguille à gauche : tends la corde. Aiguille à droite : détends-la. Tourne tout doucement.</li>' +
-        '<li>Quand « Juste » s’affiche, passe à la corde suivante.</li></ol>' +
+        '<li>Aiguille à gauche, voyant « Tends » : tends la corde. Aiguille à droite, voyant « Détends » : détends-la. Tourne tout doucement.</li>' +
+        '<li>Quand l’aiguille arrive sous le médiator et que le centre devient vert, passe à la corde suivante.</li></ol>' +
         '<p>Tu peux aussi toucher une corde à l’écran pour entendre sa note et accorder à l’oreille.</p>'],
       ['installer', 'Installer l’app sur ton téléphone',
         '<h3>iPhone et iPad, dans Safari</h3><p>Touche le bouton « Partager » (le carré avec une flèche vers le haut), puis « Sur l’écran d’accueil ».</p>' +
